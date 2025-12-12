@@ -1,0 +1,98 @@
+.history-container {
+  background: white;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.history-container h2 {
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.no-history {
+  text-align: center;
+  color: #999;
+  padding: 2rem;
+  font-size: 1.1rem;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.history-item {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.history-item:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border-color: #667eea;
+}
+
+.history-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.history-params {
+  margin: 1rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.history-params p {
+  margin: 0.5rem 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.history-params strong {
+  color: #333;
+}
+
+.history-results {
+  margin-top: 1rem;
+}
+
+.history-results h4 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+}
+
+.history-results ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history-results li {
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  color: #666;
+  position: relative;
+}
+
+.history-results li:before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #667eea;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .history-container {
+    padding: 1rem;
+  }
+
+  .history-item {
+    padding: 1rem;
+  }
+}
