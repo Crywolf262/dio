@@ -77,7 +77,7 @@ function QuizSection({ user }) {
         try {
             console.log('Sending request with:', { genre, tipe, status, min_rating: rating, min_year: year });
 
-            const response = await axios.post('http://localhost:3000/api/recommend', {
+            const response = await axios.post('/api/recommend', {
                 userId: user?.id,
                 genre,
                 tipe,

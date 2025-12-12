@@ -10,12 +10,22 @@ const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:3000'],
+  origin: process.env.NODE_ENV === 'production'
+    ? true // Allow all origins in production (frontend served from same server)
+    : ['http://localhost:5173', 'http://localhost:3000'],
   credentials: true
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, 'public')));
+
+// Serve static files - check frontend/dist first (production), then backend/public (legacy)
+const frontendDistPath = path.join(__dirname, '..', 'frontend', 'dist');
+const backendPublicPath = path.join(__dirname, 'public');
+
+// Try frontend/dist first for production
+app.use(express.static(frontendDistPath));
+// Fallback to backend/public for local development
+app.use(express.static(backendPublicPath));
 
 // Simple in-memory database
 let users = [];
@@ -237,7 +247,13 @@ app.get('/api/comics', (req, res) => {
 
 // Serve index.html for client-side routing
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  const fs = require('fs');
+  // Try frontend/dist first (production), then backend/public (legacy)
+  if (fs.existsSync(path.join(frontendDistPath, 'index.html'))) {
+    res.sendFile(path.join(frontendDistPath, 'index.html'));
+  } else {
+    res.sendFile(path.join(backendPublicPath, 'index.html'));
+  }
 });
 
 // Start server

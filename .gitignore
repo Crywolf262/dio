@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
 yarn.lock
 
 # Environment
@@ -25,7 +24,7 @@ build/
 *.log
 
 # Database
-*.db
+# *.db  # diogenese.db is needed for deployment
 *.sqlite
 
 # Python
