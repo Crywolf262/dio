@@ -2,16 +2,19 @@
   "name": "diogenese",
   "version": "1.0.0",
   "description": "Comic Recommendation System - Node.js + Express + React",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "dev": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\"",
     "backend:dev": "cd backend && npm start",
     "backend:install": "cd backend && npm install",
     "frontend:dev": "cd frontend && npm run dev",
-    "frontend:build": "cd frontend && npm run build:prod",
+    "frontend:build": "cd frontend && npm run build",
     "frontend:install": "cd frontend && npm install",
-    "build": "npm run frontend:build",
+    "build": "npm run backend:install && npm run frontend:install && npm run frontend:build",
     "start": "cd backend && npm start",
-    "setup": "npm run backend:install && npm run frontend:install"
+    "postinstall": "npm run build"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
